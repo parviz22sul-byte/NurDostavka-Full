@@ -1,0 +1,35 @@
+{
+  "$schema": "https://rork.com/schema/rork.json",
+  "apps": [
+    {
+      "name": "Нур Доставка",
+      "path": "android",
+      "framework": "kotlin"
+    },
+    {
+      "name": "Functions",
+      "path": "functions",
+      "framework": "cloudflare"
+    },
+    {
+      "name": "Backend",
+      "path": "backend",
+      "framework": "supabase"
+    },
+    {
+      "name": "Nur Admin",
+      "path": "web-nur-admin",
+      "framework": "web"
+    },
+    {
+      "name": "Nur Dostavka Web",
+      "path": "web-nur-app",
+      "framework": "web"
+    },
+    {
+      "name": "Nur Kuryer Web",
+      "path": "web-nur-kuryer",
+      "framework": "web"
+    }
+  ]
+}
