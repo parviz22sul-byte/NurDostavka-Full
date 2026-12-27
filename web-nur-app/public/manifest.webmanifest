@@ -1,0 +1,16 @@
+{
+  "name": "Нур Доставка",
+  "short_name": "Нур Доставка",
+  "description": "Доставка посылок и документов по Душанбе",
+  "start_url": "/sender",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0c1630",
+  "theme_color": "#0c1630",
+  "lang": "ru",
+  "icons": [
+    { "src": "/icon.png", "sizes": "1024x1024", "type": "image/png", "purpose": "any" },
+    { "src": "/icon.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
