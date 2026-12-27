@@ -1,0 +1,136 @@
+@import url("https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 33% 98%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 222 62% 14%;
+    --primary-foreground: 40 33% 98%;
+
+    --secondary: 220 20% 95%;
+    --secondary-foreground: 222 47% 14%;
+
+    --muted: 220 18% 95%;
+    --muted-foreground: 220 10% 44%;
+
+    --accent: 41 90% 52%;
+    --accent-foreground: 222 62% 12%;
+
+    --gold: 41 90% 52%;
+    --gold-soft: 43 100% 94%;
+    --navy: 222 62% 12%;
+    --navy-2: 222 50% 18%;
+    --success: 152 60% 38%;
+    --success-soft: 150 60% 94%;
+    --warning: 32 95% 48%;
+    --warning-soft: 38 100% 94%;
+    --danger-soft: 0 85% 96%;
+
+    --destructive: 0 72% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 16% 90%;
+    --input: 220 16% 88%;
+    --ring: 41 90% 52%;
+
+    --radius: 0.9rem;
+
+    --sidebar-background: 222 62% 12%;
+    --sidebar-foreground: 220 20% 80%;
+    --sidebar-primary: 41 90% 52%;
+    --sidebar-primary-foreground: 222 62% 12%;
+    --sidebar-accent: 222 45% 19%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 222 40% 20%;
+    --sidebar-ring: 41 90% 52%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: "Golos Text", system-ui, sans-serif;
+    font-feature-settings: "tnum" 0;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: "Unbounded", "Golos Text", sans-serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer components {
+  .font-display {
+    font-family: "Unbounded", "Golos Text", sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .panel {
+    @apply rounded-2xl border bg-card shadow-[0_1px_0_hsl(var(--border)),0_8px_24px_-16px_hsl(var(--navy)/0.25)];
+  }
+
+  .navy-grain {
+    background-color: hsl(var(--navy));
+    background-image:
+      radial-gradient(120% 80% at 0% 0%, hsl(var(--gold) / 0.16), transparent 55%),
+      radial-gradient(90% 70% at 100% 100%, hsl(210 90% 50% / 0.14), transparent 60%);
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-rise {
+  animation: rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 hsl(var(--success) / 0.5);
+  }
+  50% {
+    box-shadow: 0 0 0 5px hsl(var(--success) / 0);
+  }
+}
+
+.live-dot {
+  animation: pulse-dot 2s ease-in-out infinite;
+}
