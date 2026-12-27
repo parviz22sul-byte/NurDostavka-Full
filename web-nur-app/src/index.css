@@ -1,0 +1,177 @@
+@import url("https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Nur Dostavka brand: deep navy night + warm gold, on a soft parchment canvas. */
+@layer base {
+  :root {
+    --background: 40 30% 96%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 222 62% 14%;
+    --primary-foreground: 40 33% 98%;
+
+    --secondary: 40 22% 92%;
+    --secondary-foreground: 222 47% 14%;
+
+    --muted: 40 18% 92%;
+    --muted-foreground: 222 10% 44%;
+
+    --accent: 41 90% 52%;
+    --accent-foreground: 222 62% 12%;
+
+    --gold: 41 90% 52%;
+    --gold-deep: 36 88% 44%;
+    --gold-soft: 43 100% 93%;
+    --navy: 222 62% 12%;
+    --navy-2: 222 50% 19%;
+    --success: 152 60% 36%;
+    --success-soft: 150 55% 92%;
+    --warning: 32 95% 46%;
+    --warning-soft: 38 100% 92%;
+    --danger-soft: 0 85% 95%;
+
+    --destructive: 0 72% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 40 16% 86%;
+    --input: 40 14% 84%;
+    --ring: 41 90% 52%;
+
+    --radius: 1rem;
+
+    --sidebar-background: 222 62% 12%;
+    --sidebar-foreground: 220 20% 80%;
+    --sidebar-primary: 41 90% 52%;
+    --sidebar-primary-foreground: 222 62% 12%;
+    --sidebar-accent: 222 45% 19%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 222 40% 20%;
+    --sidebar-ring: 41 90% 52%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: "Golos Text", system-ui, -apple-system, sans-serif;
+    overscroll-behavior-y: none;
+  }
+
+  input,
+  textarea,
+  select {
+    font-size: 16px; /* prevents iOS zoom on focus */
+  }
+}
+
+@layer components {
+  .font-display {
+    font-family: "Unbounded", "Golos Text", system-ui, sans-serif;
+    letter-spacing: -0.01em;
+  }
+
+  .safe-top {
+    padding-top: max(env(safe-area-inset-top), 0px);
+  }
+
+  .safe-bottom {
+    padding-bottom: max(env(safe-area-inset-bottom), 0px);
+  }
+
+  .night {
+    background:
+      radial-gradient(120% 80% at 0% 0%, hsl(41 90% 52% / 0.28) 0%, transparent 45%),
+      radial-gradient(90% 70% at 100% 10%, hsl(222 60% 30% / 0.6) 0%, transparent 60%),
+      linear-gradient(180deg, hsl(222 62% 12%) 0%, hsl(222 58% 9%) 100%);
+  }
+
+  .gold-text {
+    background: linear-gradient(120deg, hsl(43 100% 66%), hsl(36 92% 50%));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .gold-btn {
+    background: linear-gradient(135deg, hsl(43 100% 60%), hsl(36 90% 48%));
+    color: hsl(222 62% 12%);
+    box-shadow: 0 10px 24px -10px hsl(36 90% 45% / 0.7), inset 0 1px 0 hsl(0 0% 100% / 0.35);
+  }
+
+  .card-soft {
+    @apply rounded-2xl bg-card;
+    box-shadow: 0 1px 0 hsl(40 20% 80% / 0.6), 0 10px 30px -18px hsl(222 50% 20% / 0.25);
+  }
+
+  .press {
+    transition: transform 0.15s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.15s;
+  }
+  .press:active {
+    transform: scale(0.97);
+    opacity: 0.92;
+  }
+
+  .tabbar {
+    background: hsl(0 0% 100% / 0.82);
+    backdrop-filter: saturate(180%) blur(18px);
+    -webkit-backdrop-filter: saturate(180%) blur(18px);
+  }
+
+  .route-line {
+    background-image: linear-gradient(hsl(var(--border)) 50%, transparent 50%);
+    background-size: 2px 8px;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-rise {
+  animation: rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 hsl(41 90% 52% / 0.55);
+  }
+  100% {
+    box-shadow: 0 0 0 14px hsl(41 90% 52% / 0);
+  }
+}
+.animate-pulse-ring {
+  animation: pulse-ring 1.6s ease-out infinite;
+}
+
+@keyframes drive {
+  0% {
+    transform: translateX(-10%);
+  }
+  100% {
+    transform: translateX(110%);
+  }
+}
