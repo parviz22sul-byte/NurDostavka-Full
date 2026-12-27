@@ -1,0 +1,18 @@
+import { chromium } from "playwright-core";
+const browser = await chromium.launch();
+const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+const errors = [];
+page.on("console", m => { if (m.type() === "error") errors.push("console: " + m.text().slice(0, 200)); });
+page.on("pageerror", e => errors.push("pageerror: " + String(e).slice(0, 200)));
+page.on("requestfailed", r => errors.push("reqfail: " + r.url().slice(0, 100) + " " + (r.failure()?.errorText ?? "")));
+page.on("response", r => { if (r.status() >= 400) errors.push("http " + r.status() + ": " + r.url().slice(0, 100)); });
+await page.goto("https://nur-dostavka.rork.app", { waitUntil: "networkidle", timeout: 30000 });
+const input = page.locator("input[inputmode='tel']");
+await input.fill("+992554884242");
+await page.getByRole("button", { name: "Получить код" }).click();
+await page.waitForTimeout(4000);
+const text = await page.evaluate(() => document.body.innerText.slice(0, 400));
+console.log("AFTER SEND CODE:", JSON.stringify(text));
+console.log("ERRORS:", errors.length ? errors.join("\n") : "none");
+await page.screenshot({ path: "/tmp/step2.png" });
+await browser.close();

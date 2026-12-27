@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0c1630" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Нур Доставка — Админ</title>
+    <meta name="description" content="Панель администратора Нур Доставка" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/icon.png" />
+  </head>
+
+  <body>
+    <div id="root">
+      <!-- Shown until React mounts; replaced by the app itself. -->
+      <div id="boot" style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-family:system-ui,sans-serif;background:#f6f4ef;color:#5b5546;text-align:center;padding:24px">
+        <div style="width:34px;height:34px;border:3px solid #d9d2c0;border-top-color:#b8860b;border-radius:50%;animation:bootspin .9s linear infinite"></div>
+        <div style="font-size:15px">Загрузка…</div>
+        <noscript><div style="font-size:14px">Включите JavaScript в настройках браузера</div></noscript>
+      </div>
+    </div>
+    <style>@keyframes bootspin{to{transform:rotate(360deg)}}</style>
+    <script>
+      // Never leave a blank page: if the app fails to boot (old browser engine,
+      // proxy/Turbo mode, blocked script), show the reason and a manual reload link.
+      window.__appMounted = false;
+      (function () {
+        var shown = false;
+        function show(title, detail) {
+          if (shown || window.__appMounted) return;
+          shown = true;
+          var el = document.getElementById("root");
+          if (!el) return;
+          el.innerHTML =
+            '<div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font-family:system-ui,sans-serif;background:#f6f4ef;color:#3d2f1f;text-align:center;padding:24px">' +
+            '<div style="font-size:17px;font-weight:600">' + title + '</div>' +
+            (detail ? '<div style="font-size:13px;color:#7a6a50;word-break:break-word;max-width:420px">' + detail + '</div>' : '') +
+            '<a href="" style="margin-top:8px;display:inline-block;padding:12px 22px;border-radius:12px;background:#0c1630;color:#fff;text-decoration:none;font-size:15px">Перезагрузить</a>' +
+            '<div style="font-size:12px;color:#9a8f78">Не открывается? Выключите «Турбо-режим» в настройках браузера</div>' +
+            '</div>';
+        }
+        window.__bootFail = function (m) { show("Не удалось открыть панель", String(m || "").slice(0, 300)); };
+        window.addEventListener("error", function (e) {
+          if (!window.__appMounted && (e.message || (e.target && e.target.src))) {
+            window.__bootFail(e.message || ("Не загрузился: " + (e.target.src || "")));
+          }
+        }, true);
+        window.addEventListener("unhandledrejection", function (e) {
+          if (!window.__appMounted) window.__bootFail("Ошибка загрузки данных");
+        });
+        setTimeout(function () {
+          if (!window.__appMounted) show("Панель долго не отвечает", "");
+        }, 9000);
+      })();
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
