@@ -1,0 +1,6 @@
+Nur-Dostavka-debug.apk filter=lfs diff=lfs merge=lfs -text
+Nur-Kuryer-debug.apk filter=lfs diff=lfs merge=lfs -text
+web-nur-admin/public/nur-kuryer.apk filter=lfs diff=lfs merge=lfs -text
+web-nur-admin/public/nur-dostavka.apk filter=lfs diff=lfs merge=lfs -text
+web-nur-kuryer/public/nur-kuryer.apk filter=lfs diff=lfs merge=lfs -text
+web-nur-app/public/nur-dostavka.apk filter=lfs diff=lfs merge=lfs -text
